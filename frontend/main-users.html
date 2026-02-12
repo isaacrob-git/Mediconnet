@@ -57,7 +57,7 @@
         }
     </style>
 </head>
-<body class="bg-white text-navy_dark font-sans hidden" id="appBody"">
+<body class="bg-white text-navy_dark font-sans hidden" id="appBody">
 
 <nav id="mainNav" class="fixed top-0 w-full z-50 transition-all duration-300 px-6 h-16 flex items-center">
     <div class="max-w-[1200px] mx-auto w-full flex justify-between items-center">
@@ -121,22 +121,26 @@
     </div>
 </section>
 
-<section id="nosotros" class="py-24 bg-off_white">
-    <div class="max-w-[1200px] mx-auto px-6">
-        <div class="flex flex-col md:flex-row gap-12">
-            <div class="md:w-1/3">
-                <h2 class="text-[32px] font-bold text-navy_dark leading-tight">Nuestra esencia institucional</h2>
-                <p class="text-neutral_text mt-4 font-medium">En MediConnect C.A., la tecnología no es el fin, sino el medio para cuidar de lo más importante: tu vida.</p>
+<section id="nosotros" class="py-24 bg-off_white px-6">
+    <div class="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-12 items-center">
+        <div class="lg:w-1/4">
+            <h2 class="text-[32px] font-bold text-navy_dark leading-tight">Nuestra esencia institucional</h2>
+            <p class="text-neutral_text mt-4 font-medium">En MediConnect C.A., la tecnología no es el fin, sino el medio para cuidar de lo más importante: tu vida.</p>
+        </div>
+
+        <div class="lg:w-3/4 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+            <div class="bg-white p-8 rounded-card shadow-sm border border-gray-100">
+                <h3 class="text-[20px] font-bold text-navy_dark mb-3">Misión</h3>
+                <p class="text-neutral_text text-sm leading-relaxed">Conectar a pacientes y médicos mediante tecnología segura y accesible, garantizando atención médica de calidad a distancia.</p>
             </div>
-            <div class="md:w-2/3 grid sm:grid-cols-2 gap-8">
-                <div class="bg-white p-8 rounded-card shadow-sm border border-gray-100">
-                    <h3 class="text-[20px] font-bold text-navy_dark mb-3">Misión</h3>
-                    <p class="text-neutral_text text-sm leading-relaxed">Brindar soluciones tecnológicas innovadoras que faciliten el acceso a servicios médicos de calidad mediante la atención remota...</p>
-                </div>
-                <div class="bg-white p-8 rounded-card shadow-sm border border-gray-100">
-                    <h3 class="text-[20px] font-bold text-navy_dark mb-3">Visión</h3>
-                    <p class="text-neutral_text text-sm leading-relaxed">Consolidarse como la plataforma líder en telemedicina en América Latina, reconocida por su compromiso con la innovación...</p>
-                </div>
+
+            <div class="bg-white p-8 rounded-card shadow-sm border border-gray-100">
+                <h3 class="text-[20px] font-bold text-navy_dark mb-3">Visión</h3>
+                <p class="text-neutral_text text-sm leading-relaxed">Ser el referente de telemedicina en América Latina, impulsando un sistema de salud digital más humano, eficiente y sostenible.</p>
+            </div>
+
+            <div class="bg-white p-2 rounded-card shadow-sm border border-gray-100 flex items-center justify-center overflow-hidden">
+                <img src="img/logo1.png" alt="Logo MediConnect" class="w-full h-full object-contain min-h-[180px] transform hover:scale-105 transition-transform duration-300">
             </div>
         </div>
     </div>
@@ -257,117 +261,11 @@
 </footer>
 
 <script>
-    const nav = document.getElementById('mainNav');
-    const navTitle = document.getElementById('navTitle');
-    const navLinks = document.querySelectorAll('#navLinks a');
-    const userBtnShell = document.getElementById('userBtnShell');
-    const userMenu = document.getElementById('userMenu');
 
-    // Cargar datos de usuario
-    function loadUserData() {
-        const name = localStorage.getItem('userName') || 'Usuario';
-        const email = localStorage.getItem('userEmail') || 'usuario@correo.com';
-        document.getElementById('userNameNav').innerText = name.split(' ')[0];
-        document.getElementById('profileName').innerText = name;
-        document.getElementById('profileEmail').innerText = email;
-        document.getElementById('userAvatar').innerText = name.charAt(0).toUpperCase();
-    }
+document.addEventListener("DOMContentLoaded", async () => {
 
-    function toggleUserMenu() {
-        userMenu.classList.toggle('hidden');
-    }
-
-    function logout() {
-        localStorage.clear();
-        window.location.href = 'login.html';
-    }
-
-    window.addEventListener('scroll', () => {
-        const isScrolling = window.scrollY > 50;
-        nav.classList.toggle('bg-white', isScrolling);
-        nav.classList.toggle('shadow-md', isScrolling);
-        navTitle.style.color = isScrolling ? '#102A32' : '#FFFFFF';
-        userBtnShell.classList.toggle('text-navy_dark', isScrolling);
-        userBtnShell.classList.toggle('text-white', !isScrolling);
-        navLinks.forEach(link => {
-            link.style.color = isScrolling ? '#102A32' : 'rgba(255, 255, 255, 0.9)';
-        });
-    });
-
-    // Cerrar menú al hacer clic fuera
-    window.addEventListener('click', (e) => {
-        if (!userBtnShell.contains(e.target) && !userMenu.contains(e.target)) {
-            userMenu.classList.add('hidden');
-        }
-    });
-
-    loadUserData();
-
-    function toggleUserMenu(){
-    const menu = document.getElementById('userMenu');
-    menu.classList.toggle('hidden');
-}
-
-// Cerrar menú al hacer click fuera
-document.addEventListener('click', (e)=>{
-    const menu = document.getElementById('userMenu');
-    const avatar = document.getElementById('userAvatar');
-    if(!menu || !avatar) return;
-    if(!menu.contains(e.target) && !avatar.parentElement.contains(e.target)){
-        menu.classList.add('hidden');
-    }
-});
-
-// Cargar datos del usuario
-function loadUserNav(){
-    const user = JSON.parse(localStorage.getItem('user'));
-    if(!user) return;
-
-    document.getElementById('userNameNav').innerText = user.name;
-    document.getElementById('profileName').innerText = user.name;
-    document.getElementById('profileEmail').innerText = user.email;
-
-    // Avatar con iniciales
-    const initials = user.name.split(' ').map(w=>w[0]).join('').substring(0,2);
-    document.getElementById('userAvatar').innerText = initials;
-}
-
-function logout(){
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = 'login.html';
-}
-
-loadUserNav();
-
-// Supongamos que tu token contiene info del usuario o la recuperas de tu API
-    const user = JSON.parse(localStorage.getItem('user')) || {}; // { name, email, role }
-
-    // Mostrar botón solo si es admin
-    if(user.role === 'admin') {
-        document.getElementById('adminInventoryBtn').classList.remove('hidden');
-    }
-
-    // Función toggle menu
-    function toggleUserMenu() {
-        const menu = document.getElementById('userMenu');
-        menu.classList.toggle('hidden');
-    }
-
-    // Función logout
-    function logout() {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        window.location.href = 'login.html';
-    }
-
-    // Inicializar info del usuario
-    document.getElementById('userNameNav').innerText = user.name || 'Usuario';
-    document.getElementById('profileName').innerText = user.name || 'Nombre Usuario';
-    document.getElementById('profileEmail').innerText = user.email || 'usuario@correo.com';
-
-    async function checkAuth() {
     const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user'));
 
     if (!token) {
         window.location.href = 'index.html';
@@ -375,11 +273,10 @@ loadUserNav();
     }
 
     try {
-        const res = await fetch('http://localhost:4000/api/auth/profile', {
+        const res = await fetch('https://backend-mediconnet.onrender.com/api/auth/profile', {
             method: 'GET',
             headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
+                'Authorization': `Bearer ${token}`
             }
         });
 
@@ -389,20 +286,80 @@ loadUserNav();
             return;
         }
 
-        const user = await res.json();
-        console.log('Usuario autenticado:', user);
-
-        // 👉 Mostrar la página SOLO si pasó la validación
+        // Mostrar página solo si está autenticado
         document.getElementById('appBody').classList.remove('hidden');
+
+        // Cargar datos del usuario
+        if (user) {
+            document.getElementById('userNameNav').innerText = user.name;
+            document.getElementById('profileName').innerText = user.name;
+            document.getElementById('profileEmail').innerText = user.email;
+
+            const initials = user.name
+                .split(' ')
+                .map(w => w[0])
+                .join('')
+                .substring(0, 2);
+
+            document.getElementById('userAvatar').innerText = initials;
+
+            if (user.role === 'admin') {
+                document.getElementById('adminInventoryBtn')
+                    .classList.remove('hidden');
+            }
+        }
 
     } catch (error) {
         localStorage.clear();
         window.location.href = 'index.html';
     }
+});
+
+// Toggle menú
+function toggleUserMenu() {
+    document.getElementById('userMenu').classList.toggle('hidden');
 }
 
-    checkAuth();
+// Logout
+function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = 'index.html';
+}
+
+    const nav = document.getElementById('mainNav');
+    const navTitle = document.getElementById('navTitle');
+    const userBtnShell = document.getElementById('userBtnShell'); 
+    const navLinks = document.querySelectorAll('#navLinks a');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.classList.add('bg-white', 'backdrop-blur-md', 'shadow-md');
+            navTitle.style.color = '#102A32'; 
+            
+            // Si el botón existe, cámbiale el color a oscuro
+            if (userBtnShell) {
+                userBtnShell.style.color = '#102A32';
+                userBtnShell.style.borderColor = 'rgba(16, 42, 50, 0.2)';
+            }
+            
+            navLinks.forEach(link => { link.style.color = '#102A32'; });
+        } else {
+            nav.classList.remove('bg-white', 'backdrop-blur-md', 'shadow-md');
+            navTitle.style.color = '#FFFFFF';
+            
+            // Si el botón existe, cámbiale el color a blanco
+            if (userBtnShell) {
+                userBtnShell.style.color = '#FFFFFF';
+                userBtnShell.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            }
+            
+            navLinks.forEach(link => { link.style.color = 'rgba(255, 255, 255, 0.9)'; });
+        }
+    });
+
 </script>
+
 
 </body>
 </html>

@@ -50,8 +50,7 @@
 
     <div class="glass-card rounded-[32px] p-8 md:p-10 shadow-2xl border border-white/10">
         <div class="flex items-center gap-2 mb-8 justify-center">
-            <div class="w-6 h-6 bg-brand_lime rounded-sm"></div>
-            <span class="text-white font-bold text-xl tracking-tighter">MediConnect</span>
+            <span class="text-white font-bold text-xl tracking-tighter">Medi<span class="text-brand_lime font-light">Connect</span></span>
         </div>
 
         <h2 class="text-white text-2xl font-bold mb-2">Crea tu cuenta</h2>
@@ -144,7 +143,7 @@ document.getElementById('formRegister').addEventListener('submit', async (e) => 
     const fullName = `${name} ${lastName}`;
 
     try {
-        const res = await fetch('http://localhost:4000/api/auth/register', {
+        const res = await fetch('https://backend-mediconnet.onrender.com/api/auth/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: fullName, email, password, role }) // ✅ Enviamos role al backend

@@ -10,7 +10,9 @@ const app = express();
 connectDB();
 
 // Middlewares globales
-app.use(cors());
+app.use(cors({
+  origin: "https://mediconnet-zsxo.onrender.com"
+}));
 app.use(express.json());
 
 // Ruta base de prueba

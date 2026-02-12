@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:4000/api/auth';
+const API_URL = 'https://backend-mediconnet.onrender.com/api/auth';
 
 // Registro
 const registerForm = document.getElementById('registerForm');

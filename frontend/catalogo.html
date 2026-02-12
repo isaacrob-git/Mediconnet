@@ -159,8 +159,19 @@
     </div>
 </div>
 
+<a id="adminFloatingBtn" href="inventory.html" 
+   class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-navy_dark text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-brand_lime hover:bg-navy_deep transition-all active:scale-95 group">
+    
+    <span class="text-xl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6"> <path d="M12.378 1.602a.75.75 0 0 0-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03ZM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 0 0 .372-.648V7.93ZM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 0 0 .372.648l8.628 5.033Z" /> </svg></span>
+    
+    <div class="flex flex-col">
+        <span class="text-[10px] text-brand_lime font-black uppercase tracking-widest leading-none">Admin</span>
+        <span class="text-sm font-bold">Gestionar Inventario</span>
+    </div>
+</a>
+
 <script>
-const API_URL = 'http://localhost:4000/api';
+const API_URL = 'https://backend-mediconnet.onrender.com/api';
 let allProducts = [];
 let cart = { items: [] };
 
@@ -352,7 +363,7 @@ function loadUserNav(){
 function logout(){
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = 'login.html';
+    window.location.href = 'index.html';
 }
 
 loadUserNav();
@@ -363,6 +374,7 @@ loadUserNav();
     // Mostrar botón solo si es admin
     if(user.role === 'admin') {
         document.getElementById('adminInventoryBtn').classList.remove('hidden');
+        document.getElementById('adminFloatingBtn').classList.remove('hidden');
     }
 
     // Función toggle menu
